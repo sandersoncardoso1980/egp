@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EGP Transportes &amp; Locações — Basculantes, Escavadeiras, Carretas e Caminhões-Pipa</title>
+<meta name="description" content="EGP Transportes & Locações: caminhões basculantes, escavadeiras, carretas e caminhões-pipa para transporte e locação, com segurança como valor inegociável. Orçamento pelo WhatsApp (31) 99577-5539.">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#eceae5">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EGP Transportes & Locações">
+<meta property="og:description" content="Basculantes, escavadeiras, carretas e caminhões-pipa. Segurança é a nossa direção. Orçamento: (31) 99577-5539.">
+<meta property="og:image" content="assets/img/og-egp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:only light;
+  --bg:#eceae5; --bg2:#f6f5f1; --ink:#10151c; --ink2:#4a5260;
+  --blue:#0d3f8c; --blue-deep:#07275c; --blue-night:#051c42;
+  --red:#d92323; --line:rgba(16,21,28,.14);
+  --wa:#1faa55;
+  --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; overflow-x:clip;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--blue);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- splash ---------- */
+#splash{
+  position:fixed;inset:0;z-index:200;background:var(--bg);overflow:hidden;max-width:100vw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  transition:opacity .7s var(--ease),visibility .7s;
+  /* failsafe em CSS puro: mesmo se todo o JS falhar, a splash sai sozinha */
+  animation:splash-failsafe .7s var(--ease) 4.5s forwards;
+}
+@keyframes splash-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#splash.done{opacity:0;visibility:hidden;pointer-events:none}
+#splash img{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 18px 44px rgba(7,39,92,.22)}
+#splash .s-name{font-weight:850;font-stretch:118%;font-size:clamp(26px,6vw,40px);letter-spacing:-.01em;text-transform:uppercase;text-align:center}
+#splash .s-name em{font-style:normal;color:var(--red)}
+#splash .s-sub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink2);text-align:center;margin-top:8px}
+#splash .s-bar{width:min(280px,64vw);height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+#splash .s-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:99px;transition:width .18s ease}
+#splash .s-pct{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink2)}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 10px;
+  display:flex;align-items:center;gap:18px;
+  background:linear-gradient(180deg,rgba(240,238,232,.86) 0%,rgba(240,238,232,.42) 58%,rgba(240,238,232,0) 100%);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+}
+.brand{display:flex;align-items:center;gap:12px;min-height:48px}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px rgba(7,39,92,.25)}
+.brand .b-txt{line-height:1.05}
+.brand .b-name{font-weight:850;font-stretch:116%;font-size:19px;letter-spacing:.01em;text-transform:uppercase}
+.brand .b-name em{font-style:normal;color:var(--red)}
+.brand .b-sub{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}
+nav{margin-left:auto;display:flex;gap:6px}
+nav a{
+  padding:12px 14px;min-height:44px;display:inline-flex;align-items:center;
+  font-weight:600;font-size:14.5px;border-radius:99px;transition:background .25s;
+}
+nav a:hover{background:rgba(16,21,28,.07)}
+.btn-wa{
+  margin-left:8px;display:inline-flex;align-items:center;gap:9px;min-height:48px;
+  padding:12px 20px;border-radius:99px;background:var(--wa);color:#fff;
+  font-weight:750;font-size:15px;letter-spacing:.01em;
+  box-shadow:0 10px 26px rgba(31,170,85,.38);
+  transition:transform .25s var(--ease),box-shadow .25s;
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(31,170,85,.45)}
+.btn-wa svg{width:20px;height:20px;fill:#fff;flex:none}
+@media(max-width:760px){
+  nav{display:none}
+  .btn-wa{margin-left:auto;padding:10px 14px;font-size:14px;min-height:46px}
+  .brand{gap:9px;min-width:0}
+  .brand img{width:38px;height:38px}
+  .brand .b-name{font-size:14px;white-space:nowrap}
+  .brand .b-sub{display:none}
+  header{gap:8px;padding-left:16px;padding-right:16px}
+}
+
+/* ---------- film ---------- */
+#film{position:relative;height:430vh}
+.stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  background:linear-gradient(180deg,#b4b7ae 0%,#c7c4b9 30%,#ddd6c7 46%,#e3e0d7 62%,#d9d6cd 100%);
+  /* arrastar o dedo na horizontal gira o caminhão; a rolagem vertical segue nativa */
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+@media (pointer:fine){.stage{cursor:ew-resize}}
+.watermark{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-stretch:125%;font-size:min(46vw,720px);line-height:.8;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:2px rgba(13,63,140,.05);
+  user-select:none;pointer-events:none;z-index:2;
+}
+#film-canvas,.poster-fallback{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+.poster-fallback{object-fit:cover;object-position:54% 42%}
+.chapters{position:absolute;inset:0;pointer-events:none;z-index:3}
+.chapter{
+  position:absolute;left:var(--pad);bottom:9svh;max-width:min(900px,94vw);
+  opacity:0;transform:translateY(26px);will-change:opacity,transform;
+}
+.chapter::before{
+  content:"";position:absolute;inset:-52% -30% -58% -30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(52% 54% at 40% 56%,rgba(242,240,234,.66) 0%,rgba(242,240,234,.30) 48%,rgba(242,240,234,0) 72%);
+}
+.chapter .c-kicker{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--blue-deep);margin-bottom:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.chapter .c-kicker::before{content:"";width:34px;height:2px;background:var(--red)}
+.chapter h1,.chapter h2{
+  font-weight:880;font-stretch:120%;text-transform:uppercase;
+  font-size:clamp(42px,7.4vw,106px);line-height:.94;letter-spacing:-.015em;
+  overflow-wrap:normal;word-break:normal;hyphens:none;white-space:nowrap;
+  text-shadow:0 2px 26px rgba(236,234,229,.85);
+}
+.chapter h1 em,.chapter h2 em{font-style:normal;color:var(--red)}
+.chapter p{
+  margin-top:16px;font-size:clamp(16px,2vw,20px);line-height:1.45;color:var(--ink2);
+  max-width:36ch;font-weight:550;color:#2c333e;text-shadow:0 1px 16px rgba(240,238,232,.95);
+}
+.angle{position:absolute;right:var(--pad);bottom:9svh;text-align:right;pointer-events:none;z-index:3}
+.angle .a-num{
+  font-weight:850;font-stretch:118%;font-size:clamp(38px,5.4vw,68px);line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--blue-deep);
+}
+.angle .a-lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#39414e;margin-top:6px;text-shadow:0 1px 12px rgba(240,238,232,.9)}
+.angle .a-ring{width:54px;height:54px;margin:0 0 10px auto;transform:rotate(-90deg)}
+.angle .a-ring circle{fill:none;stroke-width:3}
+.angle .a-ring .bgc{stroke:rgba(16,21,28,.14)}
+.angle .a-ring .fgc{stroke:var(--red);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8}
+.scroll-hint{
+  position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#39414e;white-space:nowrap;z-index:3;
+  transition:opacity .4s;
+}
+.scroll-hint .wheel{width:24px;height:38px;border:2px solid rgba(16,21,28,.35);border-radius:14px;position:relative}
+.scroll-hint .wheel::after{
+  content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:4px;
+  background:var(--red);animation:wheel 1.8s var(--ease) infinite;
+}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(13px);opacity:0}100%{opacity:0}}
+@media(max-width:760px){
+  .poster-fallback{object-fit:contain;object-position:50% 12%}
+  .chapter{bottom:11svh;left:20px;right:20px}
+  .chapter h1,.chapter h2{font-size:clamp(36px,10.8vw,54px)}
+  .chapter p{font-size:16px;max-width:34ch}
+  .angle{right:auto;left:20px;bottom:auto;top:calc(80px + env(safe-area-inset-top,0px));
+    display:flex;align-items:baseline;gap:10px;text-align:left}
+  .angle .a-ring{display:none}
+  .angle .a-num{font-size:28px}
+  .angle .a-lab{margin-top:0;font-size:10px}
+  .watermark{display:none}
+  .scroll-hint{font-size:10px;letter-spacing:.22em;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .chapter{bottom:7svh}
+  .chapter h1,.chapter h2{font-size:clamp(34px,7vw,52px)}
+  .chapter p{font-size:14.5px;margin-top:10px;max-width:44ch}
+  .angle{bottom:7svh}
+  .scroll-hint{display:none}
+}
+
+/* ---------- marquee ---------- */
+.marquee-clip{overflow:clip;padding:30px 0;margin:-44px 0 -30px;position:relative;z-index:3}
+.marquee{
+  background:var(--blue-deep);color:#fff;overflow:hidden;padding:20px 0;
+  transform:rotate(-1.1deg) scale(1.02);position:relative;
+  box-shadow:0 24px 50px rgba(5,28,66,.35);
+}
+.marquee .track{display:flex;width:max-content;animation:slide 26s linear infinite}
+.marquee span{
+  font-weight:820;font-stretch:118%;text-transform:uppercase;white-space:nowrap;
+  font-size:clamp(20px,3.4vw,34px);letter-spacing:.02em;padding-right:.9em;
+}
+.marquee span i{font-style:normal;color:var(--red);padding-right:.9em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(84px,12vw,160px) var(--pad)}
+.sec-head{max-width:1200px;margin:0 auto}
+.sec-kicker{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.sec-kicker::before{content:"";width:34px;height:2px;background:var(--red)}
+.sec-title{
+  font-weight:880;font-stretch:120%;text-transform:uppercase;letter-spacing:-.015em;
+  font-size:clamp(44px,8vw,104px);line-height:.96;
+}
+.sec-title em{font-style:normal;color:var(--red)}
+.sec-lead{margin-top:22px;font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:var(--ink2);max-width:58ch;font-weight:500}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* frota */
+#frota{background:var(--bg2)}
+.cards{
+  max-width:1200px;margin:clamp(44px,6vw,72px) auto 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.6vw,30px);
+}
+.card{
+  position:relative;border-radius:28px;overflow:hidden;min-height:420px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(26px,3.4vw,42px);color:#fff;isolation:isolate;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+  will-change:transform;
+}
+.card:hover{box-shadow:0 34px 70px rgba(5,28,66,.35)}
+.card .c-idx{
+  position:absolute;top:26px;left:clamp(26px,3.4vw,42px);z-index:2;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.9;
+}
+.card h3{
+  position:relative;z-index:2;text-shadow:0 2px 18px rgba(5,28,66,.65);font-weight:860;font-stretch:118%;text-transform:uppercase;
+  font-size:clamp(30px,4.4vw,50px);line-height:1;letter-spacing:-.01em;
+}
+.card p{position:relative;z-index:2;margin-top:12px;font-size:16.5px;line-height:1.5;color:rgba(255,255,255,.95);text-shadow:0 1px 12px rgba(5,28,66,.8);max-width:40ch;font-weight:500}
+.card .c-cta{
+  position:relative;z-index:2;margin-top:22px;display:inline-flex;align-items:center;gap:10px;
+  font-weight:750;font-size:15px;min-height:44px;align-self:flex-start;
+}
+.card .c-cta .arr{
+  width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);
+  display:inline-flex;align-items:center;justify-content:center;transition:background .3s,transform .3s var(--ease);
+}
+.card:hover .c-cta .arr{background:var(--red);border-color:var(--red);transform:translateX(4px)}
+.card.photo{background:#cfccc4}
+.card.photo img.bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  transition:transform 1.2s var(--ease);
+}
+.card.photo:hover img.bg{transform:scale(1.06)}
+.card.photo::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(5,28,66,.04) 24%,rgba(5,28,66,.78) 74%,rgba(5,28,66,.92) 100%);
+}
+.card.blue{background:linear-gradient(150deg,var(--blue) 0%,var(--blue-deep) 62%,var(--blue-night) 100%)}
+.card.blue .art{
+  position:absolute;right:-2%;top:3%;width:70%;z-index:0;opacity:.5;
+  transition:transform 1.2s var(--ease);
+}
+.card.blue:hover .art{transform:translateX(-10px) scale(1.03)}
+.card.blue::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,transparent 22%,rgba(5,28,66,.72) 72%,rgba(5,28,66,.9) 100%);
+}
+/* enquadramento das fotos da frota: assunto inteiro no desktop e no mobile */
+.card.photo .c-idx{text-shadow:0 1px 10px rgba(5,28,66,.6)}
+.card.photo img.bg.pos-escavadeira{object-position:60% 45%}
+.card.photo img.bg.pos-carreta{object-position:50% 42%}
+@media(max-width:820px){
+  .card.photo img.bg.pos-escavadeira{object-position:70% 50%}
+  .card.photo img.bg.pos-carreta{object-position:38% 45%}
+}
+@media(max-width:820px){
+  .cards{grid-template-columns:1fr}
+  .card{min-height:380px}
+}
+
+/* segurança */
+#seguranca{background:var(--blue-night);color:#fff;position:relative;overflow:hidden}
+#seguranca .ghost{
+  position:absolute;right:-2%;top:2%;font-weight:900;font-stretch:125%;
+  font-size:min(30vw,420px);line-height:.8;color:transparent;
+  -webkit-text-stroke:2px rgba(255,255,255,.09);pointer-events:none;user-select:none;
+}
+#seguranca .sec-kicker{color:#9db9e8}
+#seguranca .sec-lead{color:rgba(255,255,255,.78)}
+.safe-grid{
+  width:100%;max-width:1200px;margin:clamp(48px,6vw,76px) auto 0;position:relative;z-index:2;
+  /* minmax(0,1fr): a coluna nunca cresce além da fração dela por causa
+     de palavra longa (EXPOSIBRAM) — sem isso o 4º card sai da tela */
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.16);border-radius:24px;overflow:hidden;
+}
+.safe-cell{background:var(--blue-night);padding:clamp(22px,2.4vw,32px);min-width:0}
+.safe-cell .s-big{font-weight:860;font-stretch:118%;font-size:clamp(23px,2.35vw,30px);line-height:1.05;text-transform:uppercase;overflow-wrap:break-word}
+.safe-cell .s-big em{font-style:normal;color:var(--red)}
+.safe-cell p{margin-top:12px;color:rgba(255,255,255,.74);font-size:15.5px;line-height:1.55;font-weight:500;overflow-wrap:break-word}
+.jornada{max-width:1200px;margin:clamp(40px,5vw,60px) auto 0;position:relative;z-index:2}
+.jornada h3{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:#9db9e8;margin-bottom:20px;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.step{
+  min-width:0;overflow-wrap:break-word;
+  border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px;
+  transition:background .35s,transform .35s var(--ease);
+}
+.step:hover{background:rgba(255,255,255,.06);transform:translateY(-4px)}
+.step .st-n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;color:#ff6b6b;font-weight:500}
+.step .st-t{margin-top:10px;font-weight:800;font-stretch:114%;font-size:19px;text-transform:uppercase;line-height:1.15}
+@media(max-width:1080px){.safe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.safe-grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* sobre */
+#sobre{background:var(--bg)}
+.sobre-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:center}
+.manifesto{
+  font-weight:760;font-stretch:112%;letter-spacing:-.01em;
+  font-size:clamp(28px,4.2vw,52px);line-height:1.14;
+}
+.manifesto em{font-style:normal;color:var(--blue)}
+.manifesto .rd{color:var(--red)}
+.sobre-copy{margin-top:28px;font-size:17.5px;line-height:1.65;color:var(--ink2);font-weight:500;max-width:54ch}
+.sobre-img{border-radius:28px;overflow:hidden;box-shadow:0 34px 70px rgba(5,28,66,.28)}
+.sobre-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sobre-img:hover img{transform:scale(1.05)}
+.sobre-cap{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);margin-top:14px}
+@media(max-width:900px){.sobre-wrap{grid-template-columns:1fr}}
+
+/* orçamento */
+#orcamento{background:var(--bg2);text-align:center}
+#orcamento .sec-kicker{justify-content:center}
+#orcamento .sec-kicker::after{content:"";width:34px;height:2px;background:var(--red)}
+#orcamento .sec-lead{margin-left:auto;margin-right:auto}
+.phones{margin-top:clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:8px;align-items:center}
+.phones a{
+  font-weight:880;font-stretch:118%;letter-spacing:-.01em;line-height:1.04;
+  font-size:clamp(34px,7.4vw,84px);padding:10px 14px;border-radius:18px;
+  transition:color .3s,transform .3s var(--ease);font-variant-numeric:tabular-nums;
+}
+.phones a:hover{color:var(--blue);transform:translateY(-2px)}
+.phones a small{
+  display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;
+  font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px;
+}
+.checklist{
+  max-width:760px;margin:clamp(44px,6vw,64px) auto 0;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,40px);
+}
+.checklist h3{font-weight:820;font-stretch:116%;text-transform:uppercase;font-size:20px;margin-bottom:18px}
+.checklist li{
+  list-style:none;display:flex;gap:14px;align-items:flex-start;padding:13px 0;
+  border-top:1px solid var(--line);font-size:16.5px;line-height:1.5;color:var(--ink2);font-weight:500;
+}
+.checklist li b{color:var(--ink)}
+.checklist .tick{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px;
+}
+.insta-link{
+  margin-top:36px;display:inline-flex;align-items:center;gap:10px;min-height:48px;
+  padding:12px 22px;border:1.5px solid var(--line);border-radius:99px;font-weight:700;font-size:15.5px;
+  transition:border-color .3s,transform .3s var(--ease);background:#fff;
+}
+.insta-link:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+/* footer */
+footer{background:var(--blue-night);color:#fff;padding:clamp(64px,9vw,110px) var(--pad) calc(34px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.foot-top{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
+.foot-brand{display:flex;gap:16px;align-items:center}
+.foot-brand img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.foot-brand .fb-name{font-weight:850;font-stretch:118%;font-size:24px;text-transform:uppercase;line-height:1.05}
+.foot-brand .fb-name em{font-style:normal;color:var(--red)}
+.foot-brand .fb-sub{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:5px}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;font-weight:600;font-size:15px;transition:background .25s}
+.foot-links a:hover{background:rgba(255,255,255,.1)}
+.foot-mega{
+  max-width:1200px;margin:clamp(40px,6vw,70px) auto 0;text-align:center;
+  font-weight:900;font-stretch:125%;line-height:.82;letter-spacing:-.01em;
+  font-size:clamp(120px,26vw,380px);color:transparent;
+  -webkit-text-stroke:2.5px rgba(255,255,255,.34);user-select:none;
+}
+.foot-base{
+  max-width:1200px;margin:34px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);
+}
+.foot-base a{padding:8px 0;min-height:36px;display:inline-flex;align-items:center}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .marquee .track{animation:none}
+  .scroll-hint{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  #film{height:100svh}
+}
+</style>
+<noscript><style>
+  #splash{display:none}
+  .chapter{opacity:1;transform:none}
+  .chapter:not(:first-child){display:none}
+  .reveal{opacity:1;transform:none}
+</style></noscript>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <img src="assets/img/logo-egp.jpg" alt="">
+  <div>
+    <div class="s-name"><em>EGP</em> Transportes</div>
+    <div class="s-sub">Transportes &amp; Locações</div>
+  </div>
+  <div class="s-bar"><div class="s-fill" id="s-fill"></div></div>
+  <div class="s-pct" id="s-pct">Carregando a frota… 0%</div>
+</div>
+<script>
+/* Failsafe independente do script principal: a splash nunca prende a página. */
+window.__egpSplashTimer = setTimeout(function(){
+  var s = document.getElementById("splash");
+  if (s) s.classList.add("done");
+  document.body.style.overflow = "";
+}, 4500);
+</script>
+
+<header>
+  <a class="brand" href="#film" aria-label="EGP Transportes e Locações — início">
+    <img src="assets/img/logo-egp.jpg" alt="Logo EGP Transportes e Locações">
+    <span class="b-txt">
+      <span class="b-name"><em>EGP</em> Transportes</span><br>
+      <span class="b-sub">Transportes &amp; Locações</span>
+    </span>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#frota">Frota</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#orcamento">Orçamento</a>
+  </nav>
+  <a class="btn-wa" href="https://wa.me/5531995775539?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EGP%20Transportes%20%26%20Loca%C3%A7%C3%B5es%20e%20quero%20um%20or%C3%A7amento.%0AEquipamento%3A%20%0ALocal%20da%20opera%C3%A7%C3%A3o%3A%20%0APer%C3%ADodo%3A%20" target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp (31) 99577-5539">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63zm0-21.79C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0z"/></svg>
+    Orçamento
+  </a>
+</header>
+
+<main>
+<!-- ============ FILME 360° ============ -->
+<section id="film" aria-label="Caminhão basculante EGP girando 360 graus conforme a rolagem e o movimento lateral do mouse ou do dedo">
+  <div class="stage" id="stage">
+    <div class="watermark" id="watermark" aria-hidden="true">EGP</div>
+    <picture>
+      <source media="(orientation:portrait)" srcset="assets/img/poster-mob.webp">
+      <img class="poster-fallback" id="poster" src="assets/img/poster-desk.webp" alt="Caminhão basculante EGP branco e azul em plataforma giratória">
+    </picture>
+    <canvas id="film-canvas" aria-hidden="true"></canvas>
+    <div class="chapters" id="chapters">
+      <div class="chapter">
+        <div class="c-kicker">Transportes &amp; Locações</div>
+        <h1><em>EGP</em><br>Transportes</h1>
+        <p>Basculantes, escavadeiras, carretas e caminhões-pipa. Role a página ou mova para os lados — o caminhão gira com você.</p>
+      </div>
+      <div class="chapter">
+        <div class="c-kicker">De perfil</div>
+        <h2>Bascu<em>lantes</em></h2>
+        <p>A força da frota em transporte e locação para operações que não podem parar.</p>
+      </div>
+      <div class="chapter">
+        <div class="c-kicker">Nova frota</div>
+        <h2>Pronto<br>para a <em>obra</em></h2>
+        <p>Investimento contínuo em equipamentos modernos, preparados para as demandas de cada operação.</p>
+      </div>
+      <div class="chapter">
+        <div class="c-kicker">Valor inegociável</div>
+        <h2>Segu<em>rança</em></h2>
+        <p>Cultura de prevenção em cada atitude, decisão e atividade — do escritório à frente de trabalho.</p>
+      </div>
+      <div class="chapter">
+        <div class="c-kicker">360° completos</div>
+        <h2>Peça seu<br><em>orçamento</em></h2>
+        <p>Continue rolando: conheça a frota, a cultura de segurança e fale com a EGP.</p>
+      </div>
+    </div>
+    <div class="angle" aria-hidden="true">
+      <svg class="a-ring" viewBox="0 0 54 54"><circle class="bgc" cx="27" cy="27" r="24"/><circle class="fgc" id="ring-fg" cx="27" cy="27" r="24"/></svg>
+      <div class="a-num"><span id="angle-num">0</span>°</div>
+      <div class="a-lab">giro da plataforma</div>
+    </div>
+    <div class="scroll-hint" id="scroll-hint"><span id="hint-text">Role para girar</span><span class="wheel"></span></div>
+  </div>
+</section>
+
+<div class="marquee-clip"><div class="marquee" aria-hidden="true">
+  <div class="track" id="marquee-track">
+    <span>Basculantes <i>●</i></span><span>Escavadeiras <i>●</i></span><span>Carretas <i>●</i></span><span>Caminhões-pipa <i>●</i></span><span>Segurança é a nossa direção <i>●</i></span>
+  </div>
+</div></div>
+
+<!-- ============ FROTA ============ -->
+<section class="block" id="frota">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">Frota &amp; serviços</div>
+    <h2 class="sec-title">A frota<br>que <em>move</em> a obra</h2>
+    <p class="sec-lead">Transporte e locação de equipamentos pesados com planejamento estratégico, gestão eficiente e segurança em cada etapa da mobilização.</p>
+  </div>
+  <div class="cards">
+    <article class="card photo reveal">
+      <img class="bg" src="assets/img/basculante.webp" alt="Caminhão basculante EGP azul e branco, de perfil, em plataforma giratória" loading="lazy">
+      <div class="c-idx">01 / TRANSPORTE E LOCAÇÃO</div>
+      <h3>Caminhões<br>Basculantes</h3>
+      <p>O protagonista do filme acima: transporte de materiais e locação para a sua operação, com a identidade EGP em cada giro.</p>
+      <a class="c-cta" href="#orcamento">Como pedir orçamento <span class="arr">→</span></a>
+    </article>
+    <article class="card photo reveal">
+      <img class="bg pos-escavadeira" src="assets/img/escavadeira-egp-v1.webp" alt="Escavadeira hidráulica Volvo amarela e cinza com a identidade EGP, de perfil em pátio industrial" loading="lazy">
+      <div class="c-idx">02 / ESCAVAÇÃO</div>
+      <h3>Escavadeiras</h3>
+      <p>Escavação e movimentação de terra com equipe comprometida e prevenção presente em cada frente de trabalho.</p>
+      <a class="c-cta" href="#orcamento">Como pedir orçamento <span class="arr">→</span></a>
+    </article>
+    <article class="card photo reveal">
+      <img class="bg pos-carreta" src="assets/img/carreta-egp-v1.webp" alt="Carreta basculante EGP com cavalo mecânico Mercedes-Benz Axor cinza ao pôr do sol" loading="lazy">
+      <div class="c-idx">03 / ESTRADA</div>
+      <h3>Carretas</h3>
+      <p>Conjuntos para o transporte rodoviário de cargas, com responsabilidade do carregamento à entrega.</p>
+      <a class="c-cta" href="#orcamento">Como pedir orçamento <span class="arr">→</span></a>
+    </article>
+    <article class="card blue reveal">
+      <svg class="art" viewBox="0 0 520 300" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M36 252h452"/><path d="M76 252a24 24 0 1 0 48 0a24 24 0 1 0-48 0Z"/><path d="M196 252a24 24 0 1 0 48 0a24 24 0 1 0-48 0Z"/><path d="M404 252a24 24 0 1 0 48 0a24 24 0 1 0-48 0Z"/>
+        <rect x="52" y="104" width="252" height="112" rx="56"/><path d="M110 104v112M178 104v112M246 104v112"/>
+        <path d="M304 228v-58l40-42h52l32 42v58"/><path d="M344 170l30-32h20l22 32"/>
+        <path d="M52 160H30M30 160l-8 34M30 160l8 34"/>
+      </svg>
+      <div class="c-idx">04 / APOIO À OPERAÇÃO</div>
+      <h3>Caminhões-<br>Pipa</h3>
+      <p>Abastecimento de água e umectação de vias e frentes de trabalho, mantendo a operação rodando.</p>
+      <a class="c-cta" href="#orcamento">Como pedir orçamento <span class="arr">→</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SEGURANÇA ============ -->
+<section class="block" id="seguranca">
+  <div class="ghost" aria-hidden="true">EGP</div>
+  <div class="sec-head reveal" style="position:relative;z-index:2">
+    <div class="sec-kicker">Cultura de prevenção</div>
+    <h2 class="sec-title">Segurança é<br>a nossa <em>direção</em></h2>
+    <p class="sec-lead">Na EGP, segurança é um valor inegociável — construída com atitudes, compromisso e pessoas que fazem acontecer todos os dias, dentro e fora da operação.</p>
+  </div>
+  <div class="safe-grid reveal">
+    <div class="safe-cell">
+      <div class="s-big">6ª <em>edição</em></div>
+      <p>Premiação de Segurança que reconhece os colaboradores que fazem da prevenção um exemplo diário.</p>
+    </div>
+    <div class="safe-cell">
+      <div class="s-big">SIPAT<wbr><em>MIN</em></div>
+      <p>Presença ativa na SIPATMIN da Ferro+ Mineração, reforçando o compromisso com o que importa: a vida.</p>
+    </div>
+    <div class="safe-cell">
+      <div class="s-big">EXPO<wbr><em>SIBRAM</em></div>
+      <p>Equipe administrativa e de Segurança do Trabalho no maior encontro do setor mineral, em 2026.</p>
+    </div>
+    <div class="safe-cell">
+      <div class="s-big">Ano <em>todo</em></div>
+      <p>Campanhas de saúde e conscientização em todos os meses: Abril Verde, Setembro Amarelo, Outubro Rosa, Novembro Azul e mais.</p>
+    </div>
+  </div>
+  <div class="jornada reveal">
+    <h3>Sala da Jornada de Maturidade em Saúde e Segurança</h3>
+    <div class="steps">
+      <div class="step"><div class="st-n">ESTÁGIO 01</div><div class="st-t">Reativo</div></div>
+      <div class="step"><div class="st-n">ESTÁGIO 02</div><div class="st-t">Cumpridor / Dependente</div></div>
+      <div class="step"><div class="st-n">ESTÁGIO 03</div><div class="st-t">Independente</div></div>
+      <div class="step"><div class="st-n">ESTÁGIO 04</div><div class="st-t">Interdependente</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="block" id="sobre">
+  <div class="sobre-wrap">
+    <div class="reveal">
+      <div class="sec-kicker">Sobre a EGP</div>
+      <p class="manifesto">Por trás de cada mobilização existe mais do que máquinas e caminhões: existe <em>planejamento estratégico</em>, compromisso e uma equipe unida por um <span class="rd">propósito</span>.</p>
+      <p class="sobre-copy">A EGP Transportes &amp; Locações atua junto ao setor mineral com transporte e locação de basculantes, escavadeiras, carretas e caminhões-pipa. Investindo em nova frota, pessoas e segurança, a empresa transforma desafios em oportunidades — e projetos em grandes realizações.</p>
+    </div>
+    <div class="reveal">
+      <div class="sobre-img"><img src="assets/img/sobre.webp" alt="Caminhão basculante EGP em vista três quartos frontal sobre plataforma giratória" loading="lazy"></div>
+      <div class="sobre-cap">Basculante EGP — 360° de identidade</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORÇAMENTO ============ -->
+<section class="block" id="orcamento">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">Orçamento</div>
+    <h2 class="sec-title">Vamos girar<br>a sua <em>operação?</em></h2>
+    <p class="sec-lead">Toque no botão verde <b>Orçamento</b>, no topo da página, e fale direto com a EGP no WhatsApp — ou ligue para um dos números abaixo.</p>
+  </div>
+  <div class="phones reveal">
+    <a href="tel:+5531995775539"><small>WhatsApp</small>(31) 99577-5539</a>
+    <a href="tel:+553137211088"><small>Fixo</small>(31) 3721-1088</a>
+  </div>
+  <div class="checklist reveal">
+    <h3>Para agilizar seu orçamento, envie</h3>
+    <ul>
+      <li><span class="tick">1</span><span><b>Equipamento</b> — basculante, escavadeira, carreta ou caminhão-pipa.</span></li>
+      <li><span class="tick">2</span><span><b>Local da operação</b> — onde o equipamento vai trabalhar.</span></li>
+      <li><span class="tick">3</span><span><b>Período</b> — por quanto tempo você precisa do equipamento ou do transporte.</span></li>
+    </ul>
+  </div>
+  <a class="insta-link reveal" href="https://www.instagram.com/egptransportes_/" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+    @egptransportes_ no Instagram
+  </a>
+</section>
+</main>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img src="assets/img/logo-egp.jpg" alt="Logo EGP Transportes e Locações">
+      <div>
+        <div class="fb-name"><em>EGP</em> Transportes</div>
+        <div class="fb-sub">Transportes &amp; Locações</div>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="#frota">Frota</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="https://www.instagram.com/egptransportes_/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="foot-mega" aria-hidden="true">EGP</div>
+  <div class="foot-base">
+    <span>EGP Transportes &amp; Locações</span>
+    <a href="tel:+5531995775539">(31) 99577-5539</a>
+    <a href="tel:+553137211088">(31) 3721-1088</a>
+    <span>Segurança é a nossa direção</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var TOTAL = 120;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var film = document.getElementById("film");
+  var canvas = document.getElementById("film-canvas");
+  var poster = document.getElementById("poster");
+  var ctx = canvas.getContext("2d");
+  var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+  var chaptersWrap = document.getElementById("chapters");
+  var angleNum = document.getElementById("angle-num");
+  var ringFg = document.getElementById("ring-fg");
+  var hint = document.getElementById("scroll-hint");
+  var splash = document.getElementById("splash");
+  var sFill = document.getElementById("s-fill");
+  var sPct = document.getElementById("s-pct");
+  var watermark = document.getElementById("watermark");
+
+  var stage = document.getElementById("stage");
+
+  /* Dois conjuntos de quadros: retrato (caminhão de borda a borda) e
+     paisagem (estúdio largo). O conjunto ativo segue o formato ATUAL do
+     palco e troca ao redimensionar/girar — quadro de celular desenhado
+     em tela larga era a origem da distorção. */
+  var SETS = {
+    desk: { dir: "assets/frames-desk-v2/", frames: new Array(TOTAL), started: false, settled: 0, ok: 0 },
+    mob:  { dir: "assets/frames-mob-v2/",  frames: new Array(TOTAL), started: false, settled: 0, ok: 0 }
+  };
+  function desiredSet(){
+    var w = stage.clientWidth || window.innerWidth;
+    var h = stage.clientHeight || window.innerHeight;
+    return (w / Math.max(1, h) < 1.05) ? "mob" : "desk";
+  }
+  var activeSet = desiredSet();
+  var initialSet = activeSet;
+
+  /* Desenho SEM distorção: um único fator de escala uniforme para o
+     quadro inteiro (proporção original sempre preservada). Nada de
+     esticar faixas da borda — quando a borda contém o caminhão, isso
+     borra a caçamba na horizontal. As folgas são preenchidas com o
+     fundo de estúdio (gradiente + tons do próprio quadro bem
+     desfocados e lavados) e as bordas do quadro nítido desvanecem
+     nesse fundo, sem caixa e sem deformar o sujeito. */
+  var bgTiny = document.createElement("canvas");
+  var sharpC = document.createElement("canvas");
+  function drawFrame(img){
+    if (!img || !img.naturalWidth || !canvas.width || !canvas.height) return;
+    var W = canvas.width, H = canvas.height;
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+
+    /* escala uniforme: largura inteira, com teto para a faixa do
+       caminhão (topo da cabine às rodas, ~12%–70% do quadro) caber
+       inteira na altura em qualquer formato de tela */
+    var s = Math.min(W / iw, (H * 0.80) / (ih * 0.58));
+    var dw = iw * s, dh = ih * s;
+    var dx = (W - dw) / 2;
+    var dy;
+    if (dh >= H){
+      /* quadro mais alto que a tela: ancora o topo do caminhão a ~10%
+         da altura; só parede/plataforma são cortadas, nunca o sujeito */
+      dy = Math.min(0, Math.max(H - dh, H * 0.10 - dh * 0.12));
+    } else {
+      /* folga vertical: caminhão no topo, texto respira embaixo */
+      dy = Math.min((H - dh) * 0.30, H * 0.085);
+    }
+
+    /* fundo de estúdio sob tudo */
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#b4b7ae"); g.addColorStop(0.3, "#c7c4b9");
+    g.addColorStop(0.46, "#ddd6c7"); g.addColorStop(0.62, "#e3e0d7");
+    g.addColorStop(1, "#d9d6cd");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    var gapL = dx, gapR = W - dx - dw, gapT = dy, gapB = H - dy - dh;
+    var hasGap = gapL > 2 || gapR > 2 || gapT > 2 || gapB > 2;
+    if (!hasGap){
+      ctx.drawImage(img, dx, dy, dw, dh);
+      return;
+    }
+
+    /* extensão do estúdio: o quadro reduzido a miniatura e ampliado
+       em cover (escala uniforme, desfocado pela própria redução),
+       lavado em tom claro para virar só parede/piso */
+    var tw = 56, th = Math.max(8, Math.round(56 * ih / iw));
+    if (bgTiny.width !== tw || bgTiny.height !== th){ bgTiny.width = tw; bgTiny.height = th; }
+    var bctx = bgTiny.getContext("2d");
+    bctx.drawImage(img, 0, 0, tw, th);
+    var bs = Math.max(W / tw, H / th) * 1.04;
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(bgTiny, (W - tw * bs) / 2, (H - th * bs) / 2, tw * bs, th * bs);
+    ctx.restore();
+    ctx.fillStyle = "rgba(238,236,230,0.66)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = g;
+    ctx.globalAlpha = 0.35;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+
+    /* quadro nítido com as bordas que têm folga desvanecendo no fundo;
+       as zonas de fade são só parede/piso do quadro, nunca o caminhão */
+    var sw = Math.max(2, Math.round(dw)), sh = Math.max(2, Math.round(dh));
+    if (sharpC.width !== sw || sharpC.height !== sh){ sharpC.width = sw; sharpC.height = sh; }
+    var sctx = sharpC.getContext("2d");
+    sctx.clearRect(0, 0, sw, sh);
+    sctx.globalCompositeOperation = "source-over";
+    sctx.drawImage(img, 0, 0, sw, sh);
+    sctx.globalCompositeOperation = "destination-in";
+    function fade(x0, y0, x1, y1, stop){
+      var fg = sctx.createLinearGradient(x0, y0, x1, y1);
+      fg.addColorStop(0, "rgba(0,0,0,0)");
+      fg.addColorStop(Math.min(1, stop), "rgba(0,0,0,1)");
+      fg.addColorStop(1, "rgba(0,0,0,1)");
+      sctx.fillStyle = fg;
+      sctx.fillRect(0, 0, sw, sh);
+    }
+    if (gapL > 2) fade(0, 0, sw, 0, Math.min(gapL * 1.2 + 24, dw * 0.07) / sw);
+    if (gapR > 2) fade(sw, 0, 0, 0, Math.min(gapR * 1.2 + 24, dw * 0.07) / sw);
+    if (gapT > 2) fade(0, 0, 0, sh, Math.min(gapT * 1.2 + 24, dh * 0.09) / sh);
+    if (gapB > 2) fade(0, sh, 0, 0, Math.min(gapB * 1.2 + 24, dh * 0.09) / sh);
+    sctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(sharpC, dx, dy, dw, dh);
+  }
+
+  var ready = false;
+  var rafId = null;
+
+  /* Giro exibido = rolagem + deslocamento lateral (mouse ou dedo).
+     Rolando, a rolagem comanda e absorve o deslocamento aos poucos;
+     parado, mover para a direita avança a rotação e para a esquerda volta.
+     Capítulos e contador leem displayP: o ângulo real na tela. */
+  var scrollP = 0, mouseOffset = 0, targetP = 0, displayP = 0;
+  var filmActive = true;
+  function clamp01(v){ return Math.min(1, Math.max(0, v)); }
+  function retarget(){
+    /* sem zona morta nas pontas: o deslocamento nunca passa do fim do filme */
+    mouseOffset = Math.min(1 - scrollP, Math.max(-scrollP, mouseOffset));
+    targetP = clamp01(scrollP + mouseOffset);
+  }
+  function currentIdx(){
+    return Math.max(0, Math.min(TOTAL - 1, Math.round(displayP * (TOTAL - 1))));
+  }
+
+  /* capítulos sincronizados com o ângulo do caminhão:
+     frente → lateral → traseira → lateral → frente */
+  var BANDS = [0, 0.125, 0.375, 0.625, 0.865, 1.0001];
+  function chapterState(p){
+    p = clamp01(p);
+    for (var i = 0; i < chapters.length; i++){
+      var a = BANDS[i], b = BANDS[i + 1], span = b - a;
+      var local = (p - a) / span;
+      var fadeIn = i === 0 ? 1 : Math.min(1, Math.max(0, local / 0.22));
+      var fadeOut = i === chapters.length - 1 ? 1 : Math.min(1, Math.max(0, (1 - local) / 0.22));
+      var o = Math.min(fadeIn, fadeOut);
+      chapters[i].style.opacity = o.toFixed(3);
+      chapters[i].style.transform = "translateY(" + ((1 - o) * 26).toFixed(1) + "px)";
+      chapters[i].style.visibility = o <= 0.001 ? "hidden" : "visible";
+    }
+    angleNum.textContent = String(Math.round(p * 360));
+    ringFg.style.strokeDashoffset = (150.8 * (1 - p)).toFixed(1);
+    hint.style.opacity = p > 0.02 ? "0" : "1";
+  }
+
+  /* ---------- movimento lateral: gira o caminhão ---------- */
+  var mx = 0, my = 0, cmx = 0, cmy = 0, mouseDirty = false;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+  document.getElementById("hint-text").textContent =
+    fine ? "Role ou mova o mouse" : "Role ou arraste o dedo";
+
+  var lastT = 0, lastIdx = -1, lastImg = null, lastChapterP = -1;
+  function draw(now, force){
+    if (!ready) return;
+    var dprNow = Math.min(window.devicePixelRatio || 1, 2);
+    if (Math.abs(canvas.width - stage.clientWidth * dprNow) > 2 ||
+        Math.abs(canvas.height - stage.clientHeight * dprNow) > 2){
+      resize(); return;
+    }
+    /* dt nunca negativo: o timestamp do rAF pode ser anterior ao
+       performance.now() de um evento de scroll entre quadros */
+    var dt = lastT ? Math.min(250, Math.max(0, now - lastT)) : 16;
+    if (now > lastT) lastT = now;
+    /* lerp por tempo: converge mesmo se o rAF for estrangulado */
+    displayP += (targetP - displayP) * (1 - Math.exp(-dt / 95));
+    if (!isFinite(displayP)) displayP = targetP;
+    displayP = clamp01(displayP);
+    if (Math.abs(targetP - displayP) < 0.00004) displayP = targetP;
+    var i = currentIdx();
+    /* um quadro por vez, sem blend: só redesenha quando o quadro muda.
+       Enquanto o preload termina atrás, usa o quadro carregado mais próximo. */
+    var img = nearestFrame(i);
+    if (force || i !== lastIdx || img !== lastImg){
+      drawFrame(img); lastIdx = i; lastImg = img;
+    }
+    if (force || Math.abs(displayP - lastChapterP) > 0.0004){
+      chapterState(displayP);
+      lastChapterP = displayP;
+    }
+    if ((displayP !== targetP || mouseDirty) && rafId === null){
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  var lastMouseX = null;
+  if (fine && !reduced){
+    window.addEventListener("pointermove", function(e){
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      var dx = lastMouseX === null ? 0 : e.clientX - lastMouseX;
+      lastMouseX = e.clientX;
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+      mouseDirty = true;
+      /* direita avança o giro, esquerda volta: atravessar a tela ≈ 160° */
+      if (filmActive && splashDone && dx){
+        mouseOffset += dx * 0.45 / window.innerWidth;
+        retarget();
+      }
+      applyMouse();
+      kick();
+    }, { passive: true });
+  }
+
+  /* dedo: arrastar na horizontal sobre o filme gira igual,
+     sem bloquear a rolagem vertical (touch-action: pan-y) */
+  if (!reduced){
+    var dragId = null, dragX = 0;
+    stage.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse" || e.pointerType === "pen") return;
+      dragId = e.pointerId; dragX = e.clientX;
+    }, { passive: true });
+    stage.addEventListener("pointermove", function(e){
+      if (e.pointerId !== dragId) return;
+      var dx = e.clientX - dragX;
+      dragX = e.clientX;
+      if (filmActive && splashDone && dx){
+        mouseOffset += dx * 0.65 / window.innerWidth;
+        retarget();
+        kick();
+      }
+    }, { passive: true });
+    var endDrag = function(e){ if (e.pointerId === dragId) dragId = null; };
+    stage.addEventListener("pointerup", endDrag, { passive: true });
+    stage.addEventListener("pointercancel", endDrag, { passive: true });
+  }
+
+  /* parallax discreto acompanhando o giro (o movimento principal é a rotação) */
+  function applyMouse(){
+    cmx += (mx - cmx) * 0.06;
+    cmy += (my - cmy) * 0.06;
+    if (Math.abs(mx - cmx) < 0.001 && Math.abs(my - cmy) < 0.001){
+      cmx = mx; cmy = my; mouseDirty = false;
+    }
+    watermark.style.transform =
+      "translate(" + (-cmx * 18).toFixed(1) + "px," + (-cmy * 12).toFixed(1) + "px)";
+    chaptersWrap.style.transform =
+      "translate(" + (cmx * 5).toFixed(1) + "px," + (cmy * 4).toFixed(1) + "px)";
+  }
+
+  function tick(now){ rafId = null; applyMouse(); draw(now || performance.now()); }
+  function kick(){ if (rafId === null) rafId = requestAnimationFrame(tick); }
+
+  function resize(){
+    /* formato mudou (janela redimensionada, aparelho girado): troca o
+       conjunto de quadros para o do novo formato e carrega atrás */
+    var want = desiredSet();
+    if (want !== activeSet){
+      activeSet = want;
+      lastIdx = -1; lastImg = null;
+      startSet(want);
+    }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(stage.clientWidth * dpr);
+    var h = Math.round(stage.clientHeight * dpr);
+    if (w && h && (canvas.width !== w || canvas.height !== h)){
+      canvas.width = w; canvas.height = h; lastIdx = -1;
+    }
+    if (ready) draw(performance.now(), true);
+  }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+  function onScroll(){
+    var r = film.getBoundingClientRect();
+    var denom = r.height - window.innerHeight;
+    var p = denom > 0 ? clamp01(-r.top / denom) : 0;
+    var d = p - scrollP;
+    scrollP = p;
+    filmActive = r.bottom > window.innerHeight * 0.35 &&
+                 r.top < window.innerHeight * 0.65;
+    /* ao rolar, a rolagem comanda: absorve o deslocamento do mouse
+       na proporção do trecho rolado, sem salto nem briga de direção */
+    if (d && mouseOffset){
+      var absorb = Math.min(Math.abs(mouseOffset), Math.abs(d) * 0.6);
+      mouseOffset -= Math.sign(mouseOffset) * absorb;
+    }
+    retarget();
+    if (ready) draw(performance.now()); /* síncrono: quadro segue o scroll mesmo sem rAF */
+    else chapterState(scrollP);
+    kick();
+  }
+
+  /* ---------- preload real com splash ----------
+     A splash NUNCA espera os 120 quadros: ela sai com os primeiros
+     (a ordem espaçada já cobre o giro inteiro) ou no teto de 2,6s,
+     o que vier antes. O restante continua carregando atrás, com
+     concorrência limitada para não saturar a conexão, e o filme usa
+     o quadro carregado mais próximo até completar. */
+  var splashDone = false;
+  var splashStart = performance.now();
+  function releaseSplash(){
+    if (splashDone) return;
+    splashDone = true;
+    if (window.__egpSplashTimer) clearTimeout(window.__egpSplashTimer);
+    splash.classList.add("done");
+    document.body.style.overflow = "";
+    onScroll();
+  }
+  document.body.style.overflow = "hidden";
+  var safety = setTimeout(releaseSplash, 2600);
+
+  function nearestIn(set, i){
+    for (var d = 0; d < TOTAL; d++){
+      var a = set.frames[i - d], b = set.frames[i + d];
+      if (a && a.naturalWidth) return a;
+      if (b && b.naturalWidth) return b;
+    }
+    return null;
+  }
+  function nearestFrame(i){
+    /* conjunto do formato atual; enquanto ele carrega após uma troca,
+       o outro conjunto segura a cena (desenhado sem distorção) */
+    return nearestIn(SETS[activeSet], i) ||
+           nearestIn(SETS[activeSet === "desk" ? "mob" : "desk"], i);
+  }
+
+  var EARLY = 18; /* quadros bastantes para abrir a página */
+  function becomeReady(){
+    if (ready) return;
+    ready = true;
+    poster.style.display = "none";
+    resize();
+    if (reduced){
+      scrollP = 1; mouseOffset = 0; retarget(); displayP = 1;
+      chapterState(1);
+      drawFrame(nearestFrame(TOTAL - 1));
+      lastIdx = TOTAL - 1; lastChapterP = 1;
+    } else {
+      onScroll();
+    }
+    /* respiro mínimo da marca, sem prender ninguém */
+    var wait = Math.max(0, 700 - (performance.now() - splashStart));
+    setTimeout(releaseSplash, wait);
+  }
+
+  /* ordem espaçada: 0, 16, 32… depois 8, 24… até fechar todos */
+  var order = [], seen = {};
+  for (var step = 16; step >= 1; step >>= 1){
+    for (var k = 0; k < TOTAL; k += step){
+      if (!seen[k]){ seen[k] = 1; order.push(k); }
+    }
+  }
+  function startSet(name){
+    var set = SETS[name];
+    if (set.started) return;
+    set.started = true;
+    var cursor = 0;
+    function loadNext(){
+      if (cursor >= order.length) return;
+      var idx = order[cursor++];
+      var img = new Image();
+      img.onload = img.onerror = function(){
+        if (img.naturalWidth){ set.frames[idx] = img; set.ok++; }
+        set.settled++;
+        if (name === initialSet){
+          var pct = Math.round(set.settled / TOTAL * 100);
+          sFill.style.width = pct + "%";
+          sPct.textContent = "Carregando a frota… " + pct + "%";
+          if (!ready && set.ok >= EARLY) becomeReady();
+          if (set.settled >= TOTAL){
+            clearTimeout(safety);
+            if (!ready && set.ok > 0) becomeReady();
+            else if (!ready) releaseSplash(); /* nenhum quadro veio: poster fica */
+          }
+        }
+        if (ready) kick(); /* quadro mais próximo pode ter chegado */
+        if (set.settled >= TOTAL && ready) draw(performance.now(), true);
+        loadNext();
+      };
+      img.src = set.dir + "quadro-" + String(idx + 1).padStart(3, "0") + ".webp";
+    }
+    for (var w = 0; w < 10; w++) loadNext();
+  }
+  startSet(initialSet);
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function(){ resize(); onScroll(); });
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && ready){
+      displayP = targetP;
+      draw(performance.now(), true);
+    }
+  });
+  chapterState(0);
+
+  /* ---------- marquee: duplica para loop contínuo ---------- */
+  var track = document.getElementById("marquee-track");
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- reveal ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.05, rootMargin: "0px 0px 30% 0px" });
+  revealEls.forEach(function(el){ io.observe(el); });
+  /* fallback: conteúdo nunca fica invisível */
+  setTimeout(function(){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }, 2600);
+
+  /* ---------- tilt nos cards (mouse) ---------- */
+  if (fine && !reduced){
+    document.querySelectorAll(".card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          "perspective(900px) rotateY(" + (px * 5).toFixed(2) + "deg) rotateX(" + (-py * 5).toFixed(2) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
